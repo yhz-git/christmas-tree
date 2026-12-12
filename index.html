@@ -16,29 +16,27 @@
   #vignette { position:fixed; inset:0; z-index:5; pointer-events:none;
     background: radial-gradient(ellipse at 50% 62%, transparent 52%, rgba(0,0,12,.6) 100%); }
 
-  .btns { position:fixed; right:calc(14px + env(safe-area-inset-right, 0px)); bottom:calc(78px + env(safe-area-inset-bottom, 0px));
-    display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  .btns { position:fixed; right:calc(14px + env(safe-area-inset-right, 0px)); top:calc(18px + env(safe-area-inset-top, 0px));
+    display:flex; flex-direction:column; align-items:center; gap:8px;
     z-index:10; pointer-events:none; transition:opacity .35s, transform .35s; }
-  .btns button { pointer-events:auto; cursor:pointer; color:rgba(255,255,255,.85); font-size:14px; padding:10px 18px;
-    border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05);
-    opacity:.55; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:.25s; letter-spacing:.05em;
+  .btns button { position:relative; pointer-events:auto; cursor:pointer; color:rgba(255,255,255,.85); font-size:17px;
+    width:38px; height:38px; padding:0; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05);
+    opacity:.55; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:.25s;
     touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
   .btns button:hover, .btns button:active { opacity:1; background:rgba(255,255,255,.14); box-shadow:0 0 18px rgba(255,210,120,.3);
     transform:translateY(-2px); }
-  .ui-hidden { opacity:0 !important; transform:translateY(14px); pointer-events:none !important; }
-  #btnUI { position:fixed; right:calc(18px + env(safe-area-inset-right, 0px)); bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:11; pointer-events:auto; cursor:pointer;
-    width:38px; height:38px; border-radius:50%; color:rgba(255,255,255,.85); font-size:15px; line-height:1; opacity:.55;
-    border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); backdrop-filter:blur(6px);
-    transition:.25s; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
-  #btnUI:hover, #btnUI:active { opacity:1; background:rgba(255,255,255,.14); box-shadow:0 0 14px rgba(255,210,120,.3); }
-
-  /* 主题选择面板（点击 🎨 主题 按钮弹出，任意直选） */
-  #themePanel { position:fixed; right:calc(66px + env(safe-area-inset-right, 0px)); bottom:80px; z-index:12;
+  .btns button.off { opacity:.45; }
+  .btns button.off::after { content:''; position:absolute; left:50%; top:50%; width:64%; height:2px;
+    background:#ff6b81; border-radius:2px; transform:translate(-50%,-50%) rotate(-45deg);
+    box-shadow:0 0 5px rgba(0,0,0,.55); }
+  /* 主题选择面板（点击 🎨 按钮弹出，任意直选） */
+  #themePanel, #musicPanel { position:fixed; right:calc(60px + env(safe-area-inset-right, 0px)); top:calc(66px + env(safe-area-inset-top, 0px)); z-index:12;
     background:rgba(8,12,24,.78); border:1px solid rgba(255,255,255,.18); border-radius:14px;
     padding:12px 14px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     display:none; pointer-events:auto; }
-  #themePanel.open { display:block; animation:panelIn .22s ease; }
-  @keyframes panelIn { from { opacity:0; transform:translateY(10px) scale(.95); } to { opacity:1; transform:none; } }
+  #themePanel.open, #musicPanel.open { display:block; animation:panelIn .22s ease; }
+  @keyframes panelIn { from { opacity:0; transform:translateY(-10px) scale(.95); } to { opacity:1; transform:none; } }
   .tp-title { font-size:12px; color:rgba(255,255,255,.6); letter-spacing:.12em; margin-bottom:8px; }
   .tp-grid { display:flex; flex-direction:column; gap:6px; }
   .tp-item { display:flex; align-items:center; gap:9px; cursor:pointer; color:#fff; text-align:left;
@@ -48,21 +46,16 @@
   .tp-item:hover { background:rgba(255,255,255,.16); }
   .tp-item.active { border-color:rgba(255,215,130,.55); background:rgba(255,215,130,.12); }
   .tp-dot { width:13px; height:13px; border-radius:50%; flex:none; box-shadow:0 0 9px currentColor; }
-  @media (max-width:520px) { #themePanel { right:calc(58px + env(safe-area-inset-right, 0px)); } }
+  @media (max-width:520px) { #themePanel, #musicPanel { right:calc(56px + env(safe-area-inset-right, 0px)); top:calc(62px + env(safe-area-inset-top, 0px)); } }
 
-  /* 右上角齿轮设置按钮 + 自定义文字面板 */
-  #btnSettings { position:fixed; right:calc(18px + env(safe-area-inset-right, 0px)); top:calc(18px + env(safe-area-inset-top, 0px));
-    z-index:11; pointer-events:auto; cursor:pointer; width:38px; height:38px; border-radius:50%;
-    color:rgba(255,255,255,.85); opacity:.55; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05);
-    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center;
-    transition:.25s; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
-  #btnSettings:hover, #btnSettings:active { opacity:1; background:rgba(255,255,255,.14); box-shadow:0 0 14px rgba(255,210,120,.3); }
+  /* 齿轮设置按钮（并入右上按钮列，复用 .btns button 样式）+ 自定义文字面板 */
   #btnSettings svg { width:17px; height:17px; display:block; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  #settingsPanel { position:fixed; right:calc(18px + env(safe-area-inset-right, 0px)); top:calc(66px + env(safe-area-inset-top, 0px));
-    z-index:12; width:min(300px, calc(100vw - 36px)); background:rgba(8,12,24,.82);
+  #settingsPanel { position:fixed; right:calc(60px + env(safe-area-inset-right, 0px)); top:50%; transform:translateY(-50%);
+    z-index:12; width:min(300px, calc(100vw - 80px)); background:rgba(8,12,24,.82);
     border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:14px;
     backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:none; pointer-events:auto; }
-  #settingsPanel.open { display:block; animation:panelIn .22s ease; }
+  #settingsPanel.open { display:block; animation:panelInC .22s ease; }
+  @keyframes panelInC { from { opacity:0; transform:translateY(calc(-50% - 10px)); } to { opacity:1; transform:translateY(-50%); } }
   .sp-title { font-size:12px; color:rgba(255,255,255,.6); letter-spacing:.12em; margin-bottom:9px; }
   .sp-row { display:flex; gap:8px; }
   #nameInput { flex:1; min-width:0; color:#fff; font-size:14px; padding:9px 12px; border-radius:9px;
@@ -92,23 +85,31 @@
   #greet .mc-sub { display:block; margin-top:4px; font-size:12px; letter-spacing:.45em; text-indent:.45em;
     color:rgba(255,255,255,.55); }
   #greet.show { opacity:1; }
-  #greet.ui-hidden { opacity:0 !important; }
 
-  /* 手机竖屏：按钮缩小，提示收窄避免遮挡 */
+  /* 主题切换浮现提示 */
+  #themeToast { position:fixed; left:50%; top:22%; transform:translateX(-50%); z-index:9;
+    pointer-events:none; font-size:20px; letter-spacing:.4em; text-indent:.4em; color:#fff;
+    text-shadow:0 0 18px rgba(255,240,200,.55), 0 0 44px rgba(160,220,255,.35);
+    opacity:0; white-space:nowrap; }
+  #themeToast.pop { animation:toastPop 2.6s ease forwards; }
+  @keyframes toastPop { 0% { opacity:0; transform:translateX(-50%) translateY(12px); }
+    15% { opacity:1; transform:translateX(-50%) translateY(0); }
+    70% { opacity:1; } 100% { opacity:0; transform:translateX(-50%) translateY(-8px); } }
+
+  /* 手机竖屏：右上按钮列缩小 */
   @media (max-width: 520px) {
     #greet { bottom:calc(156px + env(safe-area-inset-bottom, 0px)); }
     #greet .mc { font-size:30px; }
-    .btns { gap:8px; right:calc(10px + env(safe-area-inset-right, 0px)); bottom:calc(70px + env(safe-area-inset-bottom, 0px)); }
-    .btns button { font-size:13px; padding:8px 14px; }
-    #btnUI { width:34px; height:34px; font-size:14px; }
+    .btns { right:calc(10px + env(safe-area-inset-right, 0px)); top:calc(14px + env(safe-area-inset-top, 0px)); gap:6px; }
+    .btns button { width:32px; height:32px; font-size:14px; }
+    #settingsPanel { right:calc(56px + env(safe-area-inset-right, 0px)); }
   }
-  /* 矮屏（横屏手机/小窗口）：压缩边缘界面，减少遮挡 */
+  /* 矮屏（横屏手机/小窗口）：按钮列更紧凑 */
   @media (max-height: 480px) {
     #greet { bottom:calc(94px + env(safe-area-inset-bottom, 0px)); }
     #greet .mc { font-size:24px; }
-    .btns { bottom:calc(50px + env(safe-area-inset-bottom, 0px)); gap:6px; }
-    .btns button { font-size:12px; padding:6px 12px; }
-    #btnUI { width:30px; height:30px; font-size:13px; }
+    .btns { top:calc(10px + env(safe-area-inset-top, 0px)); gap:5px; }
+    .btns button { width:28px; height:28px; font-size:12px; }
   }
   /* 超窄屏（小屏手机） */
   @media (max-width: 359px) {
@@ -121,23 +122,27 @@
 <div id="vignette"></div>
 
 <div id="greet"><span class="mc">Merry Christmas</span><span class="mc-sub">To 亲爱的你 ✦ 2026 ✦</span></div>
+<div id="themeToast"></div>
 
 <div class="btns">
-  <button id="btnReplay" type="button">🔄 重播动画</button>
-  <button id="btnMusic" type="button">🎵 音乐：关</button>
-  <button id="btnTheme" type="button">🎨 主题：经典</button>
-  <button id="btnSnow"  type="button">❄️ 雪花：开</button>
-  <button id="btnFull"  type="button">⛶ 全屏</button>
+  <button id="btnFull"   type="button" title="全屏">⛶</button>
+  <button id="btnTheme"  type="button" title="主题：经典">🎨</button>
+  <button id="btnReplay" type="button" title="重播开场动画">🔄</button>
+  <button id="btnSnow"   type="button" title="雪花：开">❄️</button>
+  <button id="btnMusic"  type="button" title="音乐：关" class="off">🎵</button>
+  <button id="btnSettings" type="button" title="设置文字" aria-label="设置文字">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+  </button>
 </div>
 <div id="themePanel">
   <div class="tp-title">✦ 选择主题</div>
   <div class="tp-grid" id="tpGrid"></div>
 </div>
-<button id="btnUI" type="button" title="隐藏按钮 (H)">⌄</button>
+<div id="musicPanel">
+  <div class="tp-title">♪ 圣诞金曲</div>
+  <div class="tp-grid" id="mpGrid"></div>
+</div>
 
-<button id="btnSettings" type="button" title="设置文字" aria-label="设置文字">
-  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
-</button>
 <div id="settingsPanel">
   <div class="sp-title">✦ 自定义文字</div>
   <div class="sp-row">
@@ -55314,50 +55319,50 @@ const PALETTES = [
   { name:'经典', stops:['#0a3d2c','#0f6f3f','#1faa5a','#8bf59a'],
     light:['#ff3b3b','#ffd166','#ff8fab','#fff3b0','#ff6b35'],
     ornament:['#e63946','#ffd166','#f1faee','#ffb703'], star:'#ffdf6e', garland:'#ffcf5c',
-    ribbon:['#ffcf5c','#9fd8ff','#ff9ecb'], aurora:0.5,
+    ribbon:['#ffcf5c','#9fd8ff','#ff9ecb'], style:'classic', aurora:0,
     snowMode:'classic', snowMul:1, windX:0, heart:true, names:true,
     ribbons:true, rings:true, gifts:true, meteors:false, candy:false, heartsOrbit:false, frost:false,
     burst:true, fw:true, gatherDur:5.6, cometCols:[0xfff4d6, 0xffd9a0] },
   { name:'极光', stops:['#062b45','#0b4f6c','#118ab2','#76f9de'],
     light:['#00e5ff','#7b2ff7','#f72585','#80ffdb','#4cc9f0'],
     ornament:['#00e5ff','#b388ff','#f72585','#80ffdb'], star:'#a0f0ff', garland:'#7bf1ff',
-    ribbon:['#7bf1ff','#a0f0ff','#f72585'], aurora:1.15,
+    ribbon:['#7bf1ff','#a0f0ff','#f72585'], style:'aurora', aurora:0.6,
     snowMode:'classic', snowMul:0.8, windX:0.4, heart:true, names:true,
     ribbons:true, rings:true, gifts:true, meteors:true, candy:false, heartsOrbit:false, frost:false,
     burst:true, fw:true, gatherDur:5.6, cometCols:[0xd7fff2, 0x7bf1ff] },
   { name:'糖果', stops:['#4a0e5c','#a4137c','#e83f8a','#ffb3d1'],
     light:['#ffd6f5','#ff8fab','#fff5b8','#c8b6ff','#ff477e'],
     ornament:['#ff8fab','#ffd6f5','#fff5b8','#c8b6ff'], star:'#ffd6f5', garland:'#ff9ecb',
-    ribbon:['#ffb3d1','#ffd6f5','#fff5b8'], aurora:0.3,
+    ribbon:['#ffb3d1','#ffd6f5','#fff5b8'], style:'candy', aurora:0,
     snowMode:'classic', snowMul:0.7, windX:0, heart:true, names:true,
     ribbons:true, rings:true, gifts:true, meteors:false, candy:true, heartsOrbit:false, frost:false,
     burst:true, fw:true, gatherDur:5.6, cometCols:[0xffd6f5, 0xff8fab] },
   { name:'告白', stops:['#7a1f3d','#c94f7c','#ff8fb8','#ffdce9'],
     light:['#ff5f9e','#ffc4d6','#ff8fb8','#fff0f5','#ff4d88'],
     ornament:['#ff5f9e','#ffc4d6','#fff0f5','#ff8fb8'], star:'#ffd6ec', garland:'#ff9ec4',
-    ribbon:['#ff8fb8','#ffc4d6','#ff5f9e'], aurora:0.15,
+    ribbon:['#ff8fb8','#ffc4d6','#ff5f9e'], style:'love', aurora:0,
     snowMode:'petals', snowMul:1, windX:0.3, heart:true, names:true,
     ribbons:true, rings:true, gifts:true, meteors:false, candy:false, heartsOrbit:true, frost:false,
     burst:true, fw:true, gatherDur:5.6, cometCols:[0xffc4d6, 0xff5f9e] },
   { name:'冰雪', stops:['#5b7fc7','#8fb4e8','#cfe4ff','#f4faff'],
     light:['#bfe3ff','#ffffff','#9fd8ff','#e8f4ff','#d6ecff'],
     ornament:['#ffffff','#cfe8ff','#9fd8ff','#e8f4ff'], star:'#eaf6ff', garland:'#dceeff',
-    ribbon:['#dfeeff','#bfe3ff','#ffffff'], aurora:1.35,
-    snowMode:'blizzard', snowMul:2.5, windX:2.2, heart:false, names:true,
+    ribbon:['#dfeeff','#bfe3ff','#ffffff'], style:'ice', aurora:0,
+    snowMode:'blizzard', snowMul:2.5, windX:2.2, heart:true, names:true,
     ribbons:true, rings:true, gifts:true, meteors:true, candy:false, heartsOrbit:false, frost:true,
     burst:true, fw:false, gatherDur:5.6, cometCols:[0xeaf6ff, 0x9fd8ff] },
   { name:'星尘', style:'spiral', stops:['#2a0a3a','#7a1f6f','#d55fb0','#ffb3d9'],
     light:['#ff8fb8','#b388ff','#7bf1ff','#ffd6f5','#f72585'],
     ornament:['#ff8fb8','#b388ff','#7bf1ff'], star:'#ffd9f0', garland:'#ff9ecb',
-    ribbon:['#ff8fb8','#b388ff','#7bf1ff'], aurora:0.35,
+    ribbon:['#ff8fb8','#b388ff','#7bf1ff'], aurora:0,
     snowMode:'off', snowMul:1, windX:0, heart:true, names:true,
     ribbons:false, rings:false, gifts:false, meteors:false, candy:false, heartsOrbit:false, frost:false,
     burst:false, fw:false, gatherDur:3.2, cometCols:[0xffd6f5, 0xff8fb8] },
   { name:'冰晶', style:'crystal', stops:['#0a2440','#3a6ea8','#9fd0f0','#ffffff'],
     light:['#bfe3ff','#ffffff','#9fd8ff','#e8f4ff','#d6ecff'],
     ornament:['#ffffff','#cfe8ff','#9fd8ff','#e8f4ff'], star:'#eaf6ff', garland:'#dceeff',
-    ribbon:['#dfeeff','#bfe3ff','#ffffff'], aurora:1.35,
-    snowMode:'classic', snowMul:0.55, windX:0.2, heart:false, names:true,
+    ribbon:['#dfeeff','#bfe3ff','#ffffff'], aurora:0,
+    snowMode:'classic', snowMul:0.55, windX:0.2, heart:true, names:true,
     ribbons:true, rings:true, gifts:true, meteors:true, candy:false, heartsOrbit:false, frost:true,
     burst:false, fw:false, gatherDur:4.6, cometCols:[0xeaf6ff, 0x9fd8ff] },
 ];
@@ -55446,7 +55451,8 @@ function makeStarTexture(size = 256) {
 }
 const softTex  = makeSoftCircleTexture();
 const starTex  = makeStarTexture();
-function makeNameTexture(text) {
+const NAME_GLOWS = [0xffd9a0, 0x7bf1ff, 0xff8fab, 0xff5f9e, 0x9fd8ff, 0xff8fb8, 0xcfeeff]; // 各主题文字辉光色（金白/极光青/糖果粉/告白玫/冰雪蓝/星尘粉/冰晶白）
+function makeNameTexture(text, glow) {
   const W = 512, H = 256;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -55457,11 +55463,12 @@ function makeNameTexture(text) {
     const w = g.measureText(text).width;
     if (w > maxW) g.font = font(Math.max(42, Math.floor(130 * maxW / w)));
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.shadowColor = 'rgba(255,170,205,.95)'; g.shadowBlur = 28;
+    const gc = new THREE.Color(glow || 0xffaacd);            // 辉光色随主题切换
+    g.shadowColor = gc.getStyle(); g.shadowBlur = 28;
     g.fillStyle = '#ffffff';
     g.fillText(text, W/2, H/2 + 6);
     g.shadowBlur = 10;
-    g.fillStyle = '#ffeef6';
+    g.fillStyle = gc.clone().lerp(new THREE.Color(0xffffff), 0.72).getStyle();
     g.fillText(text, W/2, H/2 + 6);
   }
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
@@ -55474,13 +55481,16 @@ let customName = '';
 try { customName = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
 let nameTexture = makeNameTexture(customName);
 const nameSignMats = [];   // 所有贴图为自定义文字的材质（树内字牌 + 爱心中央立体字）
+function refreshNameTexture(glow) {                        // 按主题辉光色重绘文字贴图
+  const old = nameTexture;
+  nameTexture = makeNameTexture(customName, glow);
+  nameSignMats.forEach(m => { m.map = nameTexture; m.needsUpdate = true; });
+  if (old) old.dispose();
+}
 function setNameText(str) {
   customName = str;
   try { localStorage.setItem(NAME_KEY, str); } catch (e) {}
-  const old = nameTexture;
-  nameTexture = makeNameTexture(str);
-  nameSignMats.forEach(m => { m.map = nameTexture; m.needsUpdate = true; });
-  if (old) old.dispose();
+  refreshNameTexture(NAME_GLOWS[themeIdx] || 0xffaacd);
 }
 
 /* ================= 发光粒子系统（自定义着色器，带闪烁 + 汇聚登场） ================= */
@@ -55673,6 +55683,164 @@ const halo = new THREE.Sprite(haloMat);
 halo.position.set(0, STAR_Y, 0); halo.scale.setScalar(5.5);
 tree.add(star, halo);
 
+const themedParts = [];
+function regThemePart(obj, style) { themedParts.push([obj, style]); obj.visible = false; }
+
+// —— 主题专属树顶星饰（星核保留，四周形态随主题：伯利恒星/极光涡环/糖旋盘/悬浮粉心/六角雪华/脉冲星环/冰棱爆星）——
+const toppers = [];                                  // [grp, spin]
+function makeTopper(styleKey, build, spin) {
+  const grp = new THREE.Group();
+  grp.position.set(0, STAR_Y, 0);
+  grp.add(build());
+  grp.visible = false;
+  tree.add(grp);
+  toppers.push([grp, spin]);
+  regThemePart(grp, styleKey);
+}
+function topperPts(pts, sparkle) {                   // 粒子组通用打包
+  return createGlowPoints(pts.length, (i, c) => {
+    const p = pts[i];
+    c.copy(p.col);
+    return { x:p.x, y:p.y, z:p.z, size:p.s, phase:Math.random()*Math.PI*2 };
+  }, { gather:false, sparkle: sparkle || 0.6 });
+}
+makeTopper('classic', () => {                        // 经典：金色伯利恒星（双面八芒，长十字 + 短斜芒）
+  const pts = [];
+  const gold = ['#ffe08a', '#ffd166', '#fff4cc'].map(h => new THREE.Color(h));
+  const arms = [[0, 1.5], [Math.PI, 1.5], [Math.PI/2, 1.05], [-Math.PI/2, 1.05],
+                [Math.PI/4, 0.62], [3*Math.PI/4, 0.62], [5*Math.PI/4, 0.62], [7*Math.PI/4, 0.62]];
+  for (const face of [0, Math.PI/2]) {               // XY + YZ 双面，树自转时全向可见
+    arms.forEach(([a, len], ai) => {
+      const per = ai < 4 ? 24 : 13;
+      for (let j = 0; j < per; j++) {
+        const f = j/(per - 1), r = f*len;
+        const x = Math.cos(a)*r, y = Math.sin(a)*r;
+        pts.push(face
+          ? { x:(Math.random()-0.5)*0.06, y, z:x, s:0.15*(1 - f*0.72), col:gold[ai%3], shine:f < 0.15 }
+          : { x, y, z:(Math.random()-0.5)*0.06, s:0.15*(1 - f*0.72), col:gold[ai%3], shine:f < 0.15 });
+      }
+    });
+  }
+  for (let i = 0; i < 70; i++) {                     // 中心亮核
+    const a = Math.random()*Math.PI*2, rr = Math.random()*0.22;
+    pts.push({ x:Math.cos(a)*rr, y:Math.sin(a)*rr, z:(Math.random()-0.5)*0.16, s:0.09 + Math.random()*0.08, col:gold[2], shine:true });
+  }
+  return topperPts(pts, 0.7);
+}, 0.3);
+makeTopper('aurora', () => {                         // 极光：悬浮涡环 + 直冲天空的极光光柱
+  const pts = [];
+  const cols = ['#7bf1ff', '#b388ff', '#5eead4', '#9fd8ff'].map(h => new THREE.Color(h));
+  for (let i = 0; i < 180; i++) {
+    const a = i/180*Math.PI*2;
+    pts.push({ x:Math.cos(a)*0.85, y:Math.sin(a*5)*0.09, z:Math.sin(a)*0.85,
+      s:0.13 + Math.random()*0.09, col:cols[i%4], shine:i%18 === 0 });
+  }
+  for (let i = 0; i < 260; i++) {
+    const f = Math.random(), a = Math.random()*Math.PI*2;
+    const rr = (1 - f)*0.2 + f*0.55*Math.random();
+    pts.push({ x:Math.cos(a)*rr, y:0.3 + f*2.2, z:Math.sin(a)*rr, s:0.08 + Math.random()*0.07, col:cols[(Math.random()*4)|0] });
+  }
+  for (let i = 0; i < 60; i++) {
+    const a = Math.random()*Math.PI*2, rr = Math.random()*0.2;
+    pts.push({ x:Math.cos(a)*rr, y:Math.sin(a)*rr, z:(Math.random()-0.5)*0.14, s:0.1 + Math.random()*0.08, col:cols[0], shine:true });
+  }
+  return topperPts(pts, 0.8);
+}, 0.45);
+makeTopper('candy', () => {                          // 糖果：粉白棒棒糖旋盘（水平螺旋盘 + 缘糖珠）
+  const pts = [];
+  const pink = new THREE.Color('#ff8fab'), white = new THREE.Color('#ffffff');
+  for (let j = 0; j < 330; j++) {
+    const f = j/329, a = f*Math.PI*2*2.5, r = 0.16 + f*0.72;
+    pts.push({ x:Math.cos(a)*r, y:(Math.random()-0.5)*0.05, z:Math.sin(a)*r,
+      s:0.11 + Math.random()*0.07, col:(j%24 < 12) ? pink : white, shine:Math.random() < 0.1 });
+  }
+  const beads = ['#ff477e', '#ffd166', '#7bf1ff', '#c8b6ff'].map(h => new THREE.Color(h));
+  for (let i = 0; i < 12; i++) {
+    const a = i/12*Math.PI*2;
+    pts.push({ x:Math.cos(a)*0.92, y:0, z:Math.sin(a)*0.92, s:0.2, col:beads[i%4], shine:true });
+  }
+  return topperPts(pts, 0.55);
+}, 0.7);
+makeTopper('love', () => {                           // 告白：悬浮粉色立体小心（轮廓 + 内部亮核）
+  const pts = [];
+  const pinks = ['#ff5f9e', '#ff8fb8', '#ffc4d6'].map(h => new THREE.Color(h));
+  for (let i = 0; i < 280; i++) {
+    const tt = Math.random()*Math.PI*2;
+    const x = 16*Math.pow(Math.sin(tt), 3);
+    const y = 13*Math.cos(tt) - 5*Math.cos(2*tt) - 2*Math.cos(3*tt) - Math.cos(4*tt);
+    pts.push({ x:x*0.048, y:y*0.048 + 0.2, z:(Math.random()-0.5)*0.1, s:0.1, col:pinks[i%3], shine:Math.random() < 0.14 });
+  }
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random()*Math.PI*2, rr = Math.random()*0.22;
+    pts.push({ x:Math.cos(a)*rr*1.2, y:Math.sin(a)*rr + 0.3, z:(Math.random()-0.5)*0.12, s:0.08, col:pinks[1], shine:true });
+  }
+  return topperPts(pts, 0.5);
+}, 0.5);
+makeTopper('ice', () => {                            // 冰雪：六角雪华晶体（六主臂三节分叉）
+  const pts = [];
+  const icy = ['#eaf6ff', '#bfe3ff', '#ffffff'].map(h => new THREE.Color(h));
+  for (let arm = 0; arm < 6; arm++) {
+    const a = arm/6*Math.PI*2;
+    for (let j = 0; j < 24; j++) {
+      const f = j/23, r = f*0.95;
+      pts.push({ x:Math.cos(a)*r, y:(Math.random()-0.5)*0.05, z:Math.sin(a)*r,
+        s:0.14*(1 - f*0.6), col:icy[j%3], shine:f < 0.12 });
+    }
+    [[0.45, 0.3], [0.68, 0.22], [0.86, 0.15]].forEach(([fb, bl]) => {
+      for (const side of [-1, 1]) {
+        for (let j = 0; j < 7; j++) {
+          const f = j/6, r = fb*0.95 + Math.cos(f*1.2)*bl;
+          const aa = a + side*f*1.1;
+          pts.push({ x:Math.cos(aa)*r, y:(Math.random()-0.5)*0.04, z:Math.sin(aa)*r, s:0.08, col:icy[1] });
+        }
+      }
+    });
+  }
+  for (let i = 0; i < 45; i++) {
+    const a = Math.random()*Math.PI*2, rr = Math.random()*0.16;
+    pts.push({ x:Math.cos(a)*rr, y:(Math.random()-0.5)*0.12, z:Math.sin(a)*rr, s:0.1, col:icy[2], shine:true });
+  }
+  return topperPts(pts, 0.75);
+}, 0.2);
+makeTopper('spiral', () => {                         // 星尘：脉冲星环（双环围绕星核，高闪）
+  const pts = [];
+  const cols = ['#ffd6f5', '#b388ff', '#ffffff'].map(h => new THREE.Color(h));
+  [[0.55, 90, 0], [0.95, 130, 1]].forEach(([rr, n, ci]) => {
+    for (let i = 0; i < n; i++) {
+      const a = i/n*Math.PI*2 + ci*0.4;
+      pts.push({ x:Math.cos(a)*rr, y:Math.sin(a*3 + ci)*0.05, z:Math.sin(a)*rr,
+        s:0.11 + Math.random()*0.07, col:cols[ci], shine:i%15 === 0 });
+    }
+  });
+  for (let i = 0; i < 55; i++) {
+    const a = Math.random()*Math.PI*2, rr = Math.random()*0.18;
+    pts.push({ x:Math.cos(a)*rr, y:Math.sin(a)*rr, z:(Math.random()-0.5)*0.14, s:0.1 + Math.random()*0.07, col:cols[2], shine:true });
+  }
+  return topperPts(pts, 0.95);
+}, 0.35);
+makeTopper('crystal', () => {                        // 冰晶：冰棱爆星（双面十字长冰针 + 中心光爆核）
+  const pts = [];
+  const icy = ['#eaf6ff', '#9fd8ff', '#ffffff'].map(h => new THREE.Color(h));
+  for (const face of [0, Math.PI/2]) {
+    [[0, 1.3], [Math.PI, 1.3], [Math.PI/2, 0.85], [-Math.PI/2, 0.85]].forEach(([a, len], ai) => {
+      for (let j = 0; j < 20; j++) {
+        const f = j/19, r = f*len;
+        const x = Math.cos(a)*r, y = Math.sin(a)*r;
+        pts.push(face
+          ? { x:(Math.random()-0.5)*0.05, y, z:x, s:0.14*(1 - f*0.7), col:icy[ai%3], shine:f < 0.12 }
+          : { x, y, z:(Math.random()-0.5)*0.05, s:0.14*(1 - f*0.7), col:icy[ai%3], shine:f < 0.12 });
+      }
+    });
+  }
+  for (let i = 0; i < 100; i++) {                    // 中心光爆核
+    const a = Math.random()*Math.PI*2, b = Math.random()*Math.PI*2;
+    const rr = Math.pow(Math.random(), 0.6)*0.3;
+    pts.push({ x:Math.cos(a)*Math.sin(b)*rr, y:Math.cos(b)*rr, z:Math.sin(a)*Math.sin(b)*rr,
+      s:0.09 + Math.random()*0.08, col:icy[2], shine:true });
+  }
+  return topperPts(pts, 0.85);
+}, 0.25);
+
 /* ================= 炫酷升级：螺旋光带 / 极光天幕 / 冰面光环 / 礼物盒 ================= */
 
 // 三条霓虹螺旋光带（沿树冠缠绕，流光脉冲沿带移动，参考图标志性元素）
@@ -55734,20 +55902,27 @@ const auroraMat = new THREE.ShaderMaterial({
                  mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
     }
     void main(){
-      float x = vUv.x * 12.0;
+      float ang = vUv.x * 6.28318530718;               // 圆周角：整倍频 cos/sin 环，接缝无缝
       float t = uTime * 0.1;
       float y = vUv.y;
+      vec2 w1  = vec2(cos(ang),        sin(ang))        * 2.0;
+      vec2 w5  = vec2(cos(ang*5.0),  sin(ang*5.0))  * 2.0;
+      vec2 w13 = vec2(cos(ang*13.0), sin(ang*13.0)) * 2.0;
+      vec2 w28 = vec2(cos(ang*28.0), sin(ang*28.0)) * 1.6;
+      vec2 w60 = vec2(cos(ang*60.0), sin(ang*60.0)) * 1.2;
       // 大尺度帘形起伏
-      float n1 = noise(vec2(x*0.45 - t*1.5, t*0.5))*0.62 + noise(vec2(x*1.1 + t*0.9, 2.7 + t*0.35))*0.38;
+      float n1 = noise(w1*0.55 + vec2(-t*1.5, t*0.5))*0.55
+               + noise(w5*0.8 + vec2(t*0.9, 2.7 + t*0.35))*0.30
+               + noise(w13*0.9 + vec2(-t*0.7, 5.1 + t*0.2))*0.15;
       // 竖向光帘射线
-      float n2 = noise(vec2(x*2.3 + n1*2.2, t*0.8));
-      float n3 = noise(vec2(x*5.0 - t*1.3, 4.2 + t*0.6));
+      float n2 = noise(w28*1.1 + vec2(n1*2.2, t*0.8));
+      float n3 = noise(w60*1.0 + vec2(-t*1.3, 4.2 + t*0.6));
       float rays = pow(clamp(n2*0.62 + n3*0.38, 0.0, 1.0), 2.0);
       // 帘顶随形态波动，底缘亮边（真实极光特征）
       float top = 0.42 + n1*0.34;
       float body = smoothstep(top, top - 0.42, y) * smoothstep(0.0, 0.14, y);
       float rim = exp(-y*7.0);
-      float a = (body*(0.5 + rays*1.2) + rim*body*1.3) * uIntensity;
+      float a = (body*(0.5 + rays*1.2) + rim*body*0.9) * uIntensity;
       vec3 col = mix(vec3(0.05, 0.95, 0.42), vec3(0.0, 0.72, 0.75), clamp(y*1.7, 0.0, 1.0));
       col = mix(col, vec3(0.5, 0.26, 0.95), smoothstep(0.22, 0.72, y));
       col = mix(col, vec3(0.95, 0.4, 0.8), rays*0.3);
@@ -55992,8 +56167,6 @@ const nameGroup = new THREE.Group();
 }
 
 /* ================= 主题树形切换系统（星尘螺旋 / 冰晶枝条） ================= */
-const themedParts = [];
-function regThemePart(obj, style) { themedParts.push([obj, style]); obj.visible = false; }
 let treeStyle = 'fluffy';
 function applyScene(th) {
   const style = th.style || 'fluffy';
@@ -56102,6 +56275,282 @@ function applyScene(th) {
   grp.visible = false;
   tree.add(grp);
   regThemePart(grp, 'crystal');
+}
+
+// —— 经典金枝层叠树（11 层下垂枝盘层层错落 + 层缘金灯串 + 中轴光柱 + 冠芽，镂空分层替代实心锥）——
+{
+  const grp = new THREE.Group();
+  const white2 = new THREE.Color(1, 1, 1);
+  const greens = ['#1d5c3f', '#2f8f5b', '#57c785', '#b2ecc9'].map(h => new THREE.Color(h));
+  const gold = new THREE.Color('#ffd9a0');
+  const pts = [];
+  const layers = 11, twigs = 9, perT = 56;
+  const yL = tl => TREE_BASE + 0.7 + tl*(TREE_H - 1.5);
+  const rL = tl => TREE_R*(1 - tl)*0.94 + 0.35;
+  const dp = tl => Math.min(0.8, rL(tl)*0.16);
+  for (let L = 0; L < layers; L++) {
+    const tl = L/(layers - 1);
+    for (let b = 0; b < twigs; b++) {
+      const off = b/twigs*Math.PI*2 + tl*1.35 + (L%2)*0.34; // 相邻层枝角错开
+      for (let j = 0; j < perT; j++) {
+        const f = j/(perT - 1);                    // 0 枝根 → 1 枝端
+        const rr = rL(tl)*f;
+        const y = yL(tl) + Math.sin(f*Math.PI)*0.14 - f*dp(tl) - f*f*0.12;
+        const ang = off + f*0.22;                  // 枝条沿弧向轻旋
+        const snow = f > 0.82;                     // 枝端托雪白光
+        const col = snow ? white2 : greens[Math.min(3, Math.floor(f*2.2 + tl*1.6))];
+        for (let k = 0; k < 2; k++) {
+          pts.push({
+            x: Math.cos(ang)*rr + (Math.random()-0.5)*0.06,
+            y: y + (Math.random()-0.5)*0.06,
+            z: Math.sin(ang)*rr + (Math.random()-0.5)*0.06,
+            s: 0.12 + f*0.15 + Math.random()*0.06 + (snow ? 0.07 : 0), col, shine: snow && Math.random() < 0.3
+          });
+        }
+      }
+    }
+  }
+  for (let L = 0; L < layers; L++) {               // 层缘金灯串
+    const tl = L/(layers - 1), n = 7 + Math.round((1 - tl)*4);
+    for (let b = 0; b < n; b++) {
+      const ang = b/n*Math.PI*2 + tl*2.2, rr = rL(tl)*0.96;
+      pts.push({ x:Math.cos(ang)*rr, y:yL(tl) - dp(tl) + 0.06, z:Math.sin(ang)*rr,
+        s:0.28 + Math.random()*0.14, col:gold, shine:true });
+    }
+  }
+  for (let i = 0; i < 260; i++) {                  // 中轴光柱
+    const t = Math.random();
+    pts.push({ x:(Math.random()-0.5)*0.16, y:TREE_BASE + 0.4 + t*(TREE_H - 1.2),
+      z:(Math.random()-0.5)*0.16, s:0.1 + Math.random()*0.08,
+      col:new THREE.Color('#ffe9c4'), shine:Math.random() < 0.2 });
+  }
+  for (let i = 0; i < 130; i++) {                  // 顶冠芽（衔接树顶星星）
+    const t = Math.random(), a = Math.random()*Math.PI*2;
+    const rr = (1 - t)*0.4*(0.4 + Math.random()*0.6);
+    pts.push({ x:Math.cos(a)*rr, y:TREE_BASE + TREE_H - 0.8 + t*1.3,
+      z:Math.sin(a)*rr, s:0.1 + Math.random()*0.08,
+      col:new THREE.Color('#eaffdf'), shine:Math.random() < 0.25 });
+  }
+  const classicTree = createGlowPoints(pts.length, (i, c) => {
+    const p = pts[i];
+    c.copy(p.col);
+    if (p.shine) c.lerp(white2, 0.55);
+    return { x:p.x, y:p.y, z:p.z, size:p.s, phase:Math.random()*Math.PI*2 };
+  }, { sparkle: 0.55 });
+  grp.add(classicTree);
+  grp.visible = false;
+  tree.add(grp);
+  regThemePart(grp, 'classic');
+}
+
+// —— 极光晶丝扭旋树（7 条宽幅极光丝带扭转上升 + 3 道悬浮冰晶光环 + 内芯光雾，流动带状替代锥形）——
+{
+  const grp = new THREE.Group();
+  const white2 = new THREE.Color(1, 1, 1);
+  const cols = ['#7bf1ff', '#9fd8ff', '#b388ff', '#5eead4', '#e0fbff', '#8ab6ff', '#7bf1ff'].map(h => new THREE.Color(h));
+  const pts = [];
+  const bands = 7, per = 230, wide = 6;
+  for (let b = 0; b < bands; b++) {
+    const off = b/bands*Math.PI*2;
+    const cA = cols[b], cB = cols[(b + 3)%bands];
+    for (let j = 0; j < per; j++) {
+      const t = j/(per - 1);
+      const ang = off + t*Math.PI*2*1.75;          // 每条丝带绕树 1.75 圈
+      const r = Math.max(0.18, TREE_R*(1 - t)*0.92 + 0.25);
+      const y = TREE_BASE + t*TREE_H + Math.sin(t*Math.PI)*0.35;
+      const tx = Math.cos(ang + Math.PI/2), tz = Math.sin(ang + Math.PI/2);
+      const tilt = 0.1*Math.cos(t*Math.PI*3.5);    // 带面沿程扭转
+      for (let k = 0; k < wide; k++) {
+        const u = (k/(wide - 1) - 0.5)*0.78;
+        const wo = tilt*u;
+        pts.push({
+          x: Math.cos(ang)*r + tx*u - Math.sin(ang)*wo,
+          y: y + wo*0.6 + (Math.random()-0.5)*0.05,
+          z: Math.sin(ang)*r + tz*u + Math.cos(ang)*wo,
+          s: 0.11 + Math.random()*0.09 + ((k === 0 || k === wide - 1) ? 0.05 : 0),
+          col: cA.clone().lerp(cB, t), shine: Math.random() < 0.12
+        });
+      }
+    }
+  }
+  for (let ring = 0; ring < 3; ring++) {           // 悬浮冰晶光环
+    const y = TREE_BASE + 2.6 + ring*3.1, rr = 2.9 - ring*0.75;
+    for (let i = 0; i < 150; i++) {
+      const a = i/150*Math.PI*2;
+      pts.push({ x:Math.cos(a)*rr, y:y + Math.sin(a*7)*0.07, z:Math.sin(a)*rr,
+        s:0.14 + Math.random()*0.1, col:new THREE.Color('#d9f6ff'), shine:true });
+    }
+  }
+  for (let i = 0; i < 320; i++) {                  // 内芯光雾
+    const t = Math.pow(Math.random(), 0.85), a = Math.random()*Math.PI*2;
+    const r = TREE_R*(1 - t)*Math.random()*0.5;
+    pts.push({ x:Math.cos(a)*r, y:TREE_BASE + t*TREE_H, z:Math.sin(a)*r,
+      s:0.09 + Math.random()*0.07, col:new THREE.Color('#9fd8ff').lerp(white2, Math.random()*0.5) });
+  }
+  const auroraTree = createGlowPoints(pts.length, (i, c) => {
+    const p = pts[i];
+    c.copy(p.col);
+    if (p.shine) c.lerp(white2, 0.55);
+    return { x:p.x, y:p.y, z:p.z, size:p.s, phase:Math.random()*Math.PI*2 };
+  }, { sparkle: 0.6 });
+  grp.add(auroraTree);
+  grp.visible = false;
+  tree.add(grp);
+  regThemePart(grp, 'aurora');
+}
+
+// —— 糖果棒棒糖条纹树（12 条奶白/樱粉糖条纹螺旋缠绕锥体 + 彩色糖珠 + 锥面粉雾，巨型棒棒糖造型）——
+{
+  const grp = new THREE.Group();
+  const white2 = new THREE.Color(1, 1, 1);
+  const stripes = 12, per = 240;
+  const cols = ['#ffffff', '#ff8fab', '#fff5b8', '#ffc4d6', '#c8b6ff', '#ffffff',
+                '#ff8fab', '#fff5b8', '#ffb3d1', '#ffffff', '#ffd6f5', '#c8b6ff'].map(h => new THREE.Color(h));
+  const pts = [];
+  for (let s = 0; s < stripes; s++) {
+    const off = s/stripes*Math.PI*2;
+    const col = cols[s];
+    for (let j = 0; j < per; j++) {
+      const t = j/(per - 1);
+      const ang = off + t*Math.PI*2*2.1;             // 每条糖纹绕树 2.1 圈
+      const r = Math.max(0.05, cone(t));
+      const tx = Math.cos(ang + Math.PI/2), tz = Math.sin(ang + Math.PI/2);
+      for (let k = 0; k < 3; k++) {                  // 条纹 3 排厚度
+        const dk = (k - 1)*0.1;
+        pts.push({
+          x: Math.cos(ang)*r + tx*dk + (Math.random() - 0.5)*0.04,
+          y: TREE_BASE + t*TREE_H + (Math.random() - 0.5)*0.05,
+          z: Math.sin(ang)*r + tz*dk + (Math.random() - 0.5)*0.04,
+          s: 0.15 + Math.random()*0.09, col, shine: Math.random() < 0.16
+        });
+      }
+    }
+  }
+  for (let i = 0; i < 190; i++) {                    // 彩色糖珠
+    const t = 0.03 + Math.random()*0.94, a = Math.random()*Math.PI*2;
+    const r = cone(t);
+    pts.push({ x:Math.cos(a)*r, y:TREE_BASE + t*TREE_H, z:Math.sin(a)*r,
+      s:0.3 + Math.random()*0.24,
+      col:new THREE.Color(['#ff477e','#ffd166','#7bf1ff','#c8b6ff','#ff8fab'][i%5]), shine:true });
+  }
+  for (let i = 0; i < 420; i++) {                    // 锥面粉雾底色
+    const t = Math.pow(Math.random(), 0.9), a = Math.random()*Math.PI*2;
+    const r = cone(t)*Math.random()*0.96;
+    pts.push({ x:Math.cos(a)*r, y:TREE_BASE + t*TREE_H, z:Math.sin(a)*r, s:0.1 + Math.random()*0.08,
+      col:new THREE.Color('#ffd6e4').lerp(new THREE.Color('#fff3f8'), Math.random()), shine:false });
+  }
+  const candyTree = createGlowPoints(pts.length, (i, c) => {
+    const p = pts[i];
+    c.copy(p.col);
+    if (p.shine) c.lerp(white2, 0.5);
+    return { x:p.x, y:p.y, z:p.z, size:p.s, phase:Math.random()*Math.PI*2 };
+  }, { sparkle: 0.5 });
+  grp.add(candyTree);
+  grp.visible = false;
+  tree.add(grp);
+  regThemePart(grp, 'candy');
+}
+
+// —— 告白樱花团簇树（五条弯枝 + 26 团粉色樱簇球 + 树冠飘落花瓣光点，脱离锥形的樱树冠）——
+{
+  const grp = new THREE.Group();
+  const white2 = new THREE.Color(1, 1, 1);
+  const pinks = ['#ffd6e8', '#ff8fb8', '#ff5f9e', '#fff0f5'].map(h => new THREE.Color(h));
+  const brown = new THREE.Color('#7a4658');
+  const pts = [];
+  for (let b = 0; b < 5; b++) {                      // 弯曲枝干
+    const a0 = b/5*Math.PI*2 + 0.6;
+    const tx = Math.cos(a0 + Math.PI/2), tz = Math.sin(a0 + Math.PI/2);
+    for (let j = 0; j < 80; j++) {
+      const u = j/79;
+      const sway = Math.sin(u*3.4 + b*1.7)*0.85;
+      const r = u*4.6;
+      pts.push({
+        x: Math.cos(a0)*r + tx*sway, y: TREE_BASE + u*8.2 + Math.sin(u*2.4 + b)*0.35, z: Math.sin(a0)*r + tz*sway,
+        s: 0.24 - u*0.1, col: brown, shine: false
+      });
+    }
+  }
+  const blobs = [];
+  for (let i = 0; i < 26; i++) {                     // 樱簇球团，下大上小收拢
+    const t = Math.random();
+    const rr = 5.6*(1 - t*0.6)*(0.35 + Math.random()*0.65);
+    const a = Math.random()*Math.PI*2;
+    blobs.push({ x:Math.cos(a)*rr, y:TREE_BASE + 5.6 + t*8.9 + (Math.random() - 0.5)*1.1, z:Math.sin(a)*rr,
+      R:1.05 + Math.random()*1.2, ci:i%4 });
+  }
+  for (const bl of blobs) {
+    for (let k = 0; k < 170; k++) {                  // 球团外壳为主
+      const th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random() - 1);
+      const R2 = bl.R*(0.72 + Math.random()*0.38);
+      pts.push({ x:bl.x + Math.sin(ph)*Math.cos(th)*R2, y:bl.y + Math.cos(ph)*R2*0.85, z:bl.z + Math.sin(ph)*Math.sin(th)*R2,
+        s:0.15 + Math.random()*0.13, col:pinks[bl.ci], shine: Math.random() < 0.14 });
+    }
+  }
+  for (let i = 0; i < 120; i++) {                    // 树冠间花瓣光点
+    const t = Math.random(), a = Math.random()*Math.PI*2;
+    const rr = 6.4*(1 - t)*Math.random() + 0.3;
+    pts.push({ x:Math.cos(a)*rr, y:TREE_BASE + 4.5 + t*10.6, z:Math.sin(a)*rr, s:0.1 + Math.random()*0.07,
+      col:pinks[i%4], shine:false });
+  }
+  const loveTree = createGlowPoints(pts.length, (i, c) => {
+    const p = pts[i];
+    c.copy(p.col);
+    if (p.shine) c.lerp(white2, 0.55);
+    return { x:p.x, y:p.y, z:p.z, size:p.s, phase:Math.random()*Math.PI*2 };
+  }, { sparkle: 0.42 });
+  grp.add(loveTree);
+  grp.visible = false;
+  tree.add(grp);
+  regThemePart(grp, 'love');
+}
+
+// —— 冰雪雪檐塔树（七层陡峭雪台层层叠高，层缘厚雪檐白光，层身冰蓝，内芯冷白光柱）——
+{
+  const grp = new THREE.Group();
+  const white2 = new THREE.Color(1, 1, 1);
+  const layers = 7;
+  const pts = [];
+  for (let L = 0; L < layers; L++) {
+    const t0 = 0.02 + (L/layers)*0.88;
+    const t1 = t0 + (0.88/layers)*0.62;              // 层间大落差形成塔檐
+    const y0 = TREE_BASE + t0*TREE_H, y1 = TREE_BASE + t1*TREE_H;
+    const r0 = cone(t0), r1 = cone(t1);
+    const n = 150, seg = 26;
+    for (let j = 0; j < n; j++) {
+      const u = j/(n - 1);
+      const r = r0 + (r1 - r0)*u, y = y0 + (y1 - y0)*u;
+      const snow = u < 0.16;                         // 层底厚雪檐
+      for (let k = 0; k < seg; k++) {
+        const a = (k + (j%2)*0.5)/seg*Math.PI*2;
+        pts.push({
+          x: Math.cos(a)*r + (Math.random() - 0.5)*0.07,
+          y: y + (snow ? (Math.random() - 0.5)*0.16 : (Math.random() - 0.5)*0.07),
+          z: Math.sin(a)*r + (Math.random() - 0.5)*0.07,
+          s: snow ? 0.26 + Math.random()*0.14 : 0.14 + Math.random()*0.08,
+          col: snow ? white2 : new THREE.Color(Math.random() < 0.5 ? '#cfe8ff' : '#9fd8ff'),
+          shine: !snow && Math.random() < 0.1
+        });
+      }
+    }
+  }
+  for (let i = 0; i < 520; i++) {                    // 内芯冷白光柱填充
+    const t = Math.pow(Math.random(), 0.85);
+    const r = cone(t)*Math.random()*0.5;
+    const a = Math.random()*Math.PI*2;
+    pts.push({ x:Math.cos(a)*r, y:TREE_BASE + t*TREE_H, z:Math.sin(a)*r,
+      s:0.12 + Math.random()*0.1, col:new THREE.Color('#eaf6ff').lerp(white2, Math.random()*0.7), shine:false });
+  }
+  const iceTree = createGlowPoints(pts.length, (i, c) => {
+    const p = pts[i];
+    c.copy(p.col);
+    if (p.shine) c.lerp(white2, 0.55);
+    return { x:p.x, y:p.y, z:p.z, size:p.s, phase:Math.random()*Math.PI*2 };
+  }, { sparkle: 0.55 });
+  grp.add(iceTree);
+  grp.visible = false;
+  tree.add(grp);
+  regThemePart(grp, 'ice');
 }
 
 // 心形粒子（heart.rise：每隔 14s 从树顶升起一颗粉色爱心，与树体同款自适应发光粒子）
@@ -56333,9 +56782,25 @@ function applyTheme(idx) {
   const cc = p.cometCols || [0xfff4d6, 0xffd9a0];
   comet.sprite.material.color.setHex(cc[0]);
   comet.ghosts.forEach(g => g.material.color.setHex(cc[1]));
-  document.getElementById('btnTheme').textContent = `🎨 主题：${p.name}`;
+  const btBtn = document.getElementById('btnTheme');
+  btBtn.title = `主题：${p.name}`;
+  refreshNameTexture(NAME_GLOWS[idx] || 0xffaacd);        // 爱心中央字 + 树内字牌辉光随主题
+  if (heart) {                                            // 爱心粒子随主题主色重着色（上部渐白）
+    const cw = new THREE.Color(1, 1, 1);
+    const pos = heart.geometry.getAttribute('position');
+    const attr = heart.geometry.getAttribute('aColor');
+    for (let i = 0; i < attr.count; i++) {
+      const t = Math.min(1, Math.max(0, (pos.getY(i) + 1.7) / 3.0));
+      tmp.set(p.light[i % p.light.length]);
+      tmp.lerp(cw, t*0.28);
+      attr.setXYZ(i, tmp.r, tmp.g, tmp.b);
+    }
+    attr.needsUpdate = true;
+  }
+  heartLight.color.set(p.garland);                        // 爱心点光源随主题
 }
-applyTheme(0);
+try { themeIdx = Math.max(0, Math.min(PALETTES.length - 1, parseInt(localStorage.getItem('xmas_theme')) || 0)); } catch (e) {}
+applyTheme(themeIdx);                                  // 记住上次选择的主题（刷新恢复）
 
 /* ================= 音乐（WebAudio 合成《铃儿响叮当》） ================= */
 const NOTE_SEMI = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
@@ -56344,19 +56809,50 @@ function noteFreq(n) {
   const midi = 12 * (parseInt(m[3]) + 1) + NOTE_SEMI[m[1]] + (m[2] ? 1 : 0);
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
-const MELODY = [
-  ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
-  ['E4',1],['G4',1],['C4',1],['D4',1], ['E4',4],
-  ['F4',1],['F4',1],['F4',1],['F4',1],
-  ['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
-  ['E4',1],['D4',1],['D4',1],['E4',1], ['D4',2],['G4',2],
-  ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
-  ['E4',1],['G4',1],['C4',1],['D4',1], ['E4',4],
-  ['F4',1],['F4',1],['F4',1],['F4',1],
-  ['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
-  ['G4',1],['G4',1],['F4',1],['D4',1], ['C4',4],
+// 圣诞金曲曲库（公有领域旋律，WebAudio 本地合成；sig = 每小节拍数）
+const SONGS = [
+  { name:'铃儿响叮当', tempo:152, sig:4, melody: [
+    ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['G4',1],['C4',1],['D4',1], ['E4',4],
+    ['F4',1],['F4',1],['F4',1],['F4',1],
+    ['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
+    ['E4',1],['D4',1],['D4',1],['E4',1], ['D4',2],['G4',2],
+    ['E4',1],['E4',1],['E4',2], ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['G4',1],['C4',1],['D4',1], ['E4',4],
+    ['F4',1],['F4',1],['F4',1],['F4',1],
+    ['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],
+    ['G4',1],['G4',1],['F4',1],['D4',1], ['C4',4],
+  ] },
+  { name:'平安夜', tempo:100, sig:3, melody: [
+    ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+    ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+    ['D5',2],['D5',1],['B4',3],
+    ['C5',2],['C5',1],['G4',3],
+    ['A4',2],['A4',1],['C5',3],
+    ['B4',2],['A4',1],['G4',3],
+    ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+    ['D5',2],['D5',1],['B4',3],
+    ['C5',2],['C5',1],['A4',3],
+    ['G4',1.5],['A4',0.5],['G4',1],['C4',6],
+  ] },
+  { name:'普世欢腾', tempo:118, sig:4, melody: [
+    ['C5',1.5],['B4',0.5],['A4',1],['G4',1.5],['F4',0.5],['E4',1],['D4',1],['C4',2],
+    ['G4',1],['A4',1],['A4',1],['B4',1],['B4',1],['C5',3],
+    ['G4',1],['A4',1],['A4',1],['B4',1],['B4',1],['C5',3],
+    ['C5',1.5],['B4',0.5],['A4',1],['G4',1.5],['F4',0.5],['E4',1],['D4',1],['C4',4],
+  ] },
+  { name:'祝你圣诞快乐', tempo:148, sig:3, melody: [
+    ['G4',1],
+    ['C5',1],['C5',0.5],['D5',0.5],['C5',0.5],['B4',0.5],['A4',1.5],['A4',1.5],
+    ['A4',1],['D5',1],['D5',0.5],['E5',0.5],['D5',0.5],['C5',0.5],['B4',1.5],['B4',1.5],
+    ['B4',1],['E5',1],['E5',0.5],['E5',0.5],['D5',0.5],['C5',0.5],['B4',1.5],['C5',1.5],
+    ['G4',0.5],['A4',0.5],['B4',0.5],['C5',0.5],['D5',1],['C5',0.5],['B4',0.5],['C5',2],
+  ] },
 ];
+const BASS_SEQ = ['C3', 'F3', 'G2', 'C3'];           // I-IV-V-I 低音循环
 const audio = { ctx:null, master:null, timer:null, playing:false };
+let songIdx = 0;
+try { songIdx = parseInt(localStorage.getItem('xmas_song')) || 0; if (songIdx < 0 || songIdx >= SONGS.length) songIdx = 0; } catch (e) {}
 function playNote(ctx, dest, name, t, dur) {
   const f = noteFreq(name);
   const o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f;
@@ -56370,25 +56866,93 @@ function playNote(ctx, dest, name, t, dur) {
   o1.start(t); o2.start(t);
   o1.stop(t + dur + 0.15); o2.stop(t + dur + 0.15);
 }
+function playBass(ctx, dest, name, t, dur) {         // 低音铺底
+  const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = noteFreq(name);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.2, t + 0.04);
+  g.gain.setValueAtTime(0.2, t + dur*0.7);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(dest);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function playBell(ctx, dest, t) {                    // 弱铃铛点缀
+  const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = 1760;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.04, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+  o.connect(g); g.connect(dest);
+  o.start(t); o.stop(t + 0.1);
+}
+function songTitle() { return `音乐：${SONGS[songIdx].name}`; }
 function schedulePass() {
-  const ctx = audio.ctx, beat = 60/152;
-  let t = ctx.currentTime + 0.15;
-  for (const [n, d] of MELODY) { playNote(ctx, audio.master, n, t, d*beat); t += d*beat; }
-  audio.timer = setTimeout(schedulePass, (t - ctx.currentTime - 0.1) * 1000);
+  if (!audio.playing) return;
+  const ctx = audio.ctx, song = SONGS[songIdx], beat = 60/song.tempo, sig = song.sig;
+  const total = song.melody.reduce((s, [, d]) => s + d, 0);
+  const t0 = ctx.currentTime + 0.12;
+  let t = t0;
+  for (const [n, d] of song.melody) { playNote(ctx, audio.master, n, t, d*beat); t += d*beat; }
+  for (let b = 0, bi = 0; b < total; b += sig, bi++)
+    playBass(ctx, audio.master, BASS_SEQ[bi % BASS_SEQ.length], t0 + b*beat, sig*beat*0.92);
+  for (let b = sig; b < total; b += sig) playBell(ctx, audio.master, t0 + b*beat);
+  audio.timer = setTimeout(() => {                   // 一曲终了自动轮播下一首
+    songIdx = (songIdx + 1) % SONGS.length;
+    try { localStorage.setItem('xmas_song', songIdx); } catch (e) {}
+    schedulePass(); btnMusic.title = songTitle(); refreshMusicPanel();
+  }, (total*beat + 0.9) * 1000);
+}
+function startAudio() {
+  audio.ctx = new AudioContext();
+  audio.master = audio.ctx.createGain(); audio.master.gain.value = 0.16;
+  audio.master.connect(audio.ctx.destination);
+  schedulePass(); audio.playing = true;
+  btnMusic.classList.remove('off'); btnMusic.title = songTitle();
+}
+function stopAudio() {
+  clearTimeout(audio.timer); audio.ctx.close();
+  audio.ctx = null; audio.master = null; audio.playing = false;
+  btnMusic.classList.add('off'); btnMusic.title = '音乐：关';
+}
+const musicPanel = document.getElementById('musicPanel');
+const mpGrid = document.getElementById('mpGrid');
+function refreshMusicPanel() {                       // 高亮当前曲目（未播放时高亮关闭项）
+  [...mpGrid.children].forEach(el => {
+    const i = parseInt(el.dataset.i);
+    el.classList.toggle('active', audio.playing ? i === songIdx : i === -1);
+  });
+}
+{
+  const mk = (name, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tp-item'; b.dataset.i = i;
+    b.textContent = name;
+    b.addEventListener('click', () => {
+      if (i === -1) { if (audio.playing) stopAudio(); }
+      else if (audio.playing && songIdx === i) { stopAudio(); }
+      else {
+        const wasOff = !audio.playing;
+        clearTimeout(audio.timer);
+        songIdx = i;
+        try { localStorage.setItem('xmas_song', songIdx); } catch (e) {}
+        if (wasOff) startAudio(); else schedulePass();
+        btnMusic.title = songTitle();
+      }
+      refreshMusicPanel();
+      musicPanel.classList.remove('open');
+    });
+    mpGrid.appendChild(b);
+  };
+  mk('♪ 关闭音乐', -1);
+  SONGS.forEach((s, i) => mk(s.name, i));
+  refreshMusicPanel();
 }
 const btnMusic = document.getElementById('btnMusic');
-btnMusic.addEventListener('click', () => {
-  if (audio.playing) {
-    clearTimeout(audio.timer); audio.ctx.close();
-    audio.ctx = null; audio.master = null; audio.playing = false;
-    btnMusic.textContent = '🎵 音乐：关';
-  } else {
-    audio.ctx = new AudioContext();
-    audio.master = audio.ctx.createGain(); audio.master.gain.value = 0.16;
-    audio.master.connect(audio.ctx.destination);
-    schedulePass(); audio.playing = true;
-    btnMusic.textContent = '🎵 音乐：开';
-  }
+btnMusic.addEventListener('click', (e) => {          // 弹出曲目面板（与主题/设置面板互斥）
+  e.stopPropagation();
+  document.getElementById('themePanel').classList.remove('open');
+  document.getElementById('settingsPanel').classList.remove('open');
+  musicPanel.classList.toggle('open');
 });
 
 /* ================= 其它按钮 ================= */
@@ -56406,7 +56970,7 @@ PALETTES.forEach((p, i) => {
   b.appendChild(dot);
   b.appendChild(document.createTextNode(p.name));
   b.addEventListener('click', () => {
-    applyTheme(i);
+    switchTheme(i);
     refreshThemePanel();
     themePanel.classList.remove('open');
   });
@@ -56417,12 +56981,15 @@ function refreshThemePanel() {
 }
 btnTheme.addEventListener('click', (e) => {
   e.stopPropagation();
+  musicPanel.classList.remove('open');
   themePanel.classList.toggle('open');
   if (themePanel.classList.contains('open')) refreshThemePanel();
 });
 document.addEventListener('click', (e) => {
   if (themePanel.classList.contains('open') && !themePanel.contains(e.target))
     themePanel.classList.remove('open');
+  if (musicPanel.classList.contains('open') && !musicPanel.contains(e.target) && e.target.id !== 'btnMusic')
+    musicPanel.classList.remove('open');
   if (settingsPanel.classList.contains('open') && !settingsPanel.contains(e.target))
     settingsPanel.classList.remove('open');
 });
@@ -56434,6 +57001,7 @@ const nameInput = document.getElementById('nameInput');
 btnSettings.addEventListener('click', (e) => {
   e.stopPropagation();
   themePanel.classList.remove('open');
+  musicPanel.classList.remove('open');
   settingsPanel.classList.toggle('open');
   if (settingsPanel.classList.contains('open')) { nameInput.value = customName; nameInput.focus(); }
 });
@@ -56448,41 +57016,32 @@ nameInput.addEventListener('keydown', (e) => {
 const btnSnow = document.getElementById('btnSnow');
 btnSnow.addEventListener('click', () => {
   snowOn = !snowOn; snow.visible = snowOn;
-  btnSnow.textContent = snowOn ? '❄️ 雪花：开' : '❄️ 雪花：关';
+  btnSnow.classList.toggle('off', !snowOn);
+  btnSnow.title = snowOn ? '雪花：开' : '雪花：关';
 });
 
 /* ================= 全屏 & 界面隐藏 ================= */
 const btnFull = document.getElementById('btnFull');
+const isNativeFs = () => !document.fullscreenElement &&
+  Math.abs(window.innerHeight - screen.height) < 12 && Math.abs(window.innerWidth - screen.width) < 12; // F11 原生全屏推断
 function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {});
-  } else {
+  if (document.fullscreenElement) {
     document.exitFullscreen();
+  } else if (!isNativeFs()) {                        // F11 原生全屏时静默忽略（退出权在浏览器）
+    document.documentElement.requestFullscreen().catch(() => {});
   }
 }
 btnFull.addEventListener('click', toggleFullscreen);
 if (!document.documentElement.requestFullscreen) btnFull.style.display = 'none'; // iOS Safari 等不支持全屏 API 时隐藏
 document.addEventListener('fullscreenchange', () => {
-  btnFull.textContent = document.fullscreenElement ? '⛶ 退出全屏' : '⛶ 全屏';
+  btnFull.title = document.fullscreenElement ? '退出全屏' : '全屏';
 });
 
-const btnUI = document.getElementById('btnUI');
 const greet = document.getElementById('greet');
-let uiVisible = true;
-function setUIVisible(v) {
-  uiVisible = v;
-  document.querySelector('.btns').classList.toggle('ui-hidden', !v);
-  greet.classList.toggle('ui-hidden', !v);
-  if (!v) { themePanel.classList.remove('open'); settingsPanel.classList.remove('open'); }
-  btnUI.textContent = v ? '⌄' : '⌃';
-  btnUI.title = v ? '隐藏按钮 (H)' : '显示按钮 (H)';
-}
-btnUI.addEventListener('click', () => setUIVisible(!uiVisible));
 window.addEventListener('keydown', (e) => {
   const t = e.target;
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; // 输入框内不打断输入
-  if (e.key === 'h' || e.key === 'H') setUIVisible(!uiVisible);
-  else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+  if (e.key === 'f' || e.key === 'F') toggleFullscreen();
 });
 
 /* ================= 尺寸自适应 ================= */
@@ -56513,6 +57072,7 @@ const clock = new THREE.Clock();
 const INTRO_DUR = 7.0;
 let introStart = 0, flash = 0, burst = null, burstFired = false, cometPhase = 0;
 let meteorTimer = 2; const meteors = []; // 主题流星雨运行时
+let introFast = false, camSave = null;   // 主题切换迷你开场状态
 let loaderHidden = false;
 const easeOut = x => 1 - Math.pow(1 - x, 3);
 const easeOutBack = x => { const c = 1.70158; return 1 + (c + 1)*Math.pow(x - 1, 3) + c*Math.pow(x - 1, 2); };
@@ -56525,14 +57085,25 @@ function animate() {
 
   // 开场：镜头贴地低角环绕扫过虚空星云，随粒子汇聚拉升到正面（noel.js 风格）
   const th = PALETTES[themeIdx];
-  const gather = THREE.MathUtils.clamp((it - 0.6) / th.gatherDur, 0, 1);
-  if (it < INTRO_DUR) {
-    const x6 = THREE.MathUtils.clamp(it / INTRO_DUR, 0, 1);
+  const fast = introFast;
+  const gather = THREE.MathUtils.clamp((it - (fast ? 0.08 : 0.6)) / (fast ? 1.15 : th.gatherDur), 0, 1);
+  const idur = fast ? 1.75 : INTRO_DUR;
+  if (it < idur) {
+    const x6 = THREE.MathUtils.clamp(it / idur, 0, 1);
     const k = x6*x6*(3 - 2*x6);
-    const ang = -0.85*Math.PI*(1 - k);
-    const rad = 15 + (fitDist - 15)*k;
-    const hgt = 3.6 + (9 - 3.6)*k;
-    camera.position.set(Math.sin(ang)*rad, hgt + Math.sin(t*1.3)*0.22*(1 - k), Math.cos(ang)*rad);
+    if (fast && camSave) {
+      // 主题切换：从当前机位方位环绕回正（迷你开场运镜）
+      const r0 = Math.hypot(camSave.x, camSave.z), y0 = camSave.y, a0 = Math.atan2(camSave.x, camSave.z);
+      const ang = a0*(1 - k);
+      const rad = r0 + (fitDist - r0)*k;
+      const hgt = y0 + (9 - y0)*k;
+      camera.position.set(Math.sin(ang)*rad, hgt + Math.sin(t*1.3)*0.1*(1 - k), Math.cos(ang)*rad);
+    } else {
+      const ang = -0.85*Math.PI*(1 - k);
+      const rad = 15 + (fitDist - 15)*k;
+      const hgt = 3.6 + (9 - 3.6)*k;
+      camera.position.set(Math.sin(ang)*rad, hgt + Math.sin(t*1.3)*0.22*(1 - k), Math.cos(ang)*rad);
+    }
     camera.lookAt(controls.target);
   } else if (!controls.enabled) {
     controls.enabled = true;
@@ -56547,12 +57118,12 @@ function animate() {
     if (m.isPoints || m === star || m === halo) continue;
     m.scale.setScalar(Math.max(0.0001, solidIn));
   }
-  if (it >= 7.2) greet.classList.add('show'); // Merry Christmas 最后浮现（星星与爱心就位后）
+  if (it >= (fast ? 2.6 : 7.2)) greet.classList.add('show'); // Merry Christmas 最后浮现（星星与爱心就位后）
 
   // 汇聚完成瞬间：白闪 + 地面冲击波光环 + 双发庆祝烟花（按主题编排）
   if (!burstFired && gather >= 1 && th.burst) {
     burstFired = true;
-    if (th.fw) {
+    if (th.fw && !fast) {
       spawnFirework(new THREE.Vector3(-7, 13, -3));
       spawnFirework(new THREE.Vector3(7, 15, 3));
     }
@@ -56584,6 +57155,11 @@ function animate() {
   halo.scale.setScalar(Math.max(0.0001, (5*(2 - pulse)*0.5 + 4 + 7*Math.pow(1 - starFade, 1.6)) * Math.min(1, starIn)));
   halo.material.opacity = (0.16 + Math.sin(t*2.4)*0.05) * starFade;
   starLight.intensity = (55 + Math.sin(t*2.4)*15) * starFade;
+  toppers.forEach(([g, spd]) => {                    // 主题顶饰：随星星放置淡入 + 自转
+    if (!g.visible) return;
+    g.rotation.y += spd*dt;
+    g.scale.setScalar(Math.max(0.0001, starIn));
+  });
 
   // 挂球呼吸
   for (const m of tree.children) {
@@ -56672,7 +57248,7 @@ function animate() {
 
   // 彗星绕树（light.spiral：盘旋上升 + 渐隐拖尾）
   // 彗星绕树（light.spiral：开场从树底快速盘旋爬升到顶 = 点亮仪式，爬完转常驻慢速环绕，相位连续不瞬移）
-  const cspeed = it < 6.4 ? 0.36 : 0.1;
+  const cspeed = it < (fast ? 2.4 : 6.4) ? 0.36 : 0.1;
   cometPhase = (cometPhase + dt*cspeed) % 1;
   const cu = cometPhase;
   const ca = cu*Math.PI*3, cr = 5.6*(1 - cu) + 2.1, cy = TREE_BASE + 0.4 + cu*(TREE_H - 0.6);
@@ -56688,7 +57264,7 @@ function animate() {
   });
 
   // 爱心常驻树顶（主题开关：heart.rise + 3s 呼吸 + 中央立体名字）
-  const heartIn = THREE.MathUtils.clamp((it - 6.0) / 1.2, 0, 1);
+  const heartIn = THREE.MathUtils.clamp((it - (fast ? 1.45 : 6.0)) / 1.2, 0, 1);
   const beat = 0.5 + 0.5*Math.sin(t*Math.PI*2/3 - Math.PI/2); // 3s 明暗节拍
   const heartE = easeOut(heartIn);
   if (th.heart && heartIn > 0) {
@@ -56715,7 +57291,7 @@ function animate() {
     nameGroup.children.forEach(m => m.material.opacity = 0);
   }
   // 环绕小爱心（告白主题）
-  const orbitIn = easeOut(THREE.MathUtils.clamp((it - 6.4) / 1.4, 0, 1));
+  const orbitIn = easeOut(THREE.MathUtils.clamp((it - (fast ? 1.8 : 6.4)) / (fast ? 0.8 : 1.4), 0, 1));
   if (heartsOrbitGroup.visible && orbitIn > 0) {
     heartsOrbitGroup.children.forEach(sp => {
       const u = sp.userData, a = t*0.5 + u.ph;
@@ -56726,7 +57302,7 @@ function animate() {
     heartsOrbitGroup.children.forEach(sp => sp.material.opacity = 0);
   }
   // 主题专属系统浮现（随汇聚完成渐显）
-  const sceneIn = easeOut(THREE.MathUtils.clamp((it - 4.5) / 2, 0, 1));
+  const sceneIn = easeOut(THREE.MathUtils.clamp((it - (fast ? 0.9 : 4.5)) / (fast ? 0.7 : 2), 0, 1));
   petals.material.opacity = 0.9 * sceneIn;
   bubbles.material.opacity = 0.85 * sceneIn;
   candyGroup.children.forEach(sp => sp.material.opacity = 0.95 * sceneIn);
@@ -56805,9 +57381,35 @@ function animate() {
 animate();
 window.__ok = true;
 
+// 切换主题：闪光遮掩瞬间切换 + 完整开场动画（星云汇聚→彗星爬树→星星爱心烟花全流程）
+function switchTheme(idx) {
+  themeIdx = idx;                                      // 同步当前主题索引（面板高亮/标题依赖）
+  try { localStorage.setItem('xmas_theme', idx); } catch (e) {}
+  applyTheme(idx);
+  introFast = false; camSave = null;                   // 走完整版开场
+  introStart = clock.elapsedTime + 0.02;
+  burstFired = false; cometPhase = 0; flash = Math.max(flash, 0.5);
+  meteorTimer = 1.5;
+  meteors.forEach(m => { m.sprite.removeFromParent(); m.ghosts.forEach(g => g.removeFromParent()); });
+  meteors.length = 0;
+  if (burst) { burst.removeFromParent(); burst = null; }
+  if (shoot) {
+    shoot.sprite.removeFromParent();
+    shoot.ghosts.forEach(g => g.removeFromParent());
+    shoot = null;
+  }
+  shootFired = false;
+  controls.enabled = false;
+  const toast = document.getElementById('themeToast');   // 画面浮现主题名（手机无 tooltip）
+  toast.textContent = `✦ ${PALETTES[idx].name} ✦`;
+  toast.classList.remove('pop'); void toast.offsetWidth;
+  toast.classList.add('pop');
+}
+
 // 重播开场动画（虚空星云 → 汇聚成树 → 星星点亮）
 function replayIntro() {
   introStart = clock.elapsedTime + 0.03;
+  introFast = false; camSave = null;
   burstFired = false; flash = 0; cometPhase = 0; meteorTimer = 2;
   meteors.forEach(m => { m.sprite.removeFromParent(); m.ghosts.forEach(g => g.removeFromParent()); });
   meteors.length = 0;
