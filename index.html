@@ -56903,10 +56903,10 @@ function schedulePass() {
   }, (total*beat + 0.9) * 1000);
 }
 function startAudio() {
-  audio.ctx = new AudioContext();
+  audio.ctx = new (window.AudioContext || window.webkitAudioContext)();  // 显式取浏览器原生，避免被构建产物中 three 的同名导出遮蔽
   audio.master = audio.ctx.createGain(); audio.master.gain.value = 0.16;
   audio.master.connect(audio.ctx.destination);
-  schedulePass(); audio.playing = true;
+  audio.playing = true; schedulePass();   // 先置状态再排曲，schedulePass 依赖它
   btnMusic.classList.remove('off'); btnMusic.title = songTitle();
 }
 function stopAudio() {
@@ -56931,11 +56931,10 @@ function refreshMusicPanel() {                       // 高亮当前曲目（未
       if (i === -1) { if (audio.playing) stopAudio(); }
       else if (audio.playing && songIdx === i) { stopAudio(); }
       else {
-        const wasOff = !audio.playing;
-        clearTimeout(audio.timer);
+        if (audio.playing) stopAudio();    // 切歌先彻底停掉旧曲（含已排队的音符）
         songIdx = i;
         try { localStorage.setItem('xmas_song', songIdx); } catch (e) {}
-        if (wasOff) startAudio(); else schedulePass();
+        startAudio();
         btnMusic.title = songTitle();
       }
       refreshMusicPanel();
